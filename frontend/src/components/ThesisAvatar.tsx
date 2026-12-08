@@ -21,6 +21,11 @@ import {
   queryRag,
   type RagSource,
 } from "@/lib/rag";
+import {
+  createSpeechRecognition,
+  isSpeechDictationSupported,
+  type SpeechRecognitionLike,
+} from "@/lib/speechDictation";
 
 type ConnectionState = "idle" | "connecting" | "connected" | "error";
 
@@ -91,20 +96,98 @@ export function ThesisAvatar() {
   const [error, setError] = useState<string | null>(null);
   const [question, setQuestion] = useState("");
   const [isAsking, setIsAsking] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [dictationSupported, setDictationSupported] = useState(false);
   const [answer, setAnswer] = useState<string | null>(null);
   const [answerMode, setAnswerMode] = useState<string | null>(null);
   const [sources, setSources] = useState<RagSource[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const clientRef = useRef<AnamClient | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+
+  const stopDictation = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) {
+      setIsListening(false);
+      return;
+    }
+    recognition.onresult = null;
+    recognition.onerror = null;
+    recognition.onend = null;
+    try {
+      recognition.stop();
+    } catch {
+      try {
+        recognition.abort();
+      } catch {
+        // Already stopped.
+      }
+    }
+    recognitionRef.current = null;
+    setIsListening(false);
+  }, []);
+
+  const startDictation = useCallback(() => {
+    if (isAsking) return;
+    stopDictation();
+
+    const recognition = createSpeechRecognition("en-GB");
+    if (!recognition) {
+      setError("Voice dictation is not supported in this browser.");
+      return;
+    }
+
+    recognitionRef.current = recognition;
+    setError(null);
+    setIsListening(true);
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        transcript += event.results[i][0].transcript;
+      }
+      const next = transcript.trim();
+      if (next) setQuestion(next);
+    };
+
+    recognition.onerror = (event) => {
+      if (event.error !== "aborted" && event.error !== "no-speech") {
+        setError(
+          event.error === "not-allowed"
+            ? "Microphone permission was denied."
+            : "Could not capture speech. Try again or type the question.",
+        );
+      }
+      stopDictation();
+    };
+
+    recognition.onend = () => {
+      recognitionRef.current = null;
+      setIsListening(false);
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      setError("Could not start the microphone. Try again.");
+      stopDictation();
+    }
+  }, [isAsking, stopDictation]);
+
+  const toggleDictation = useCallback(() => {
+    if (isListening) stopDictation();
+    else startDictation();
+  }, [isListening, startDictation, stopDictation]);
 
   const stopSession = useCallback(() => {
+    stopDictation();
     if (clientRef.current) {
       clientRef.current.stopStreaming();
       clientRef.current = null;
     }
     setConnectionState("idle");
     setMessages([]);
-  }, []);
+  }, [stopDictation]);
 
   const startSession = useCallback(async () => {
     setConnectionState("connecting");
@@ -147,12 +230,14 @@ export function ThesisAvatar() {
   }, [selectedPersonaId]);
 
   useEffect(() => {
+    setDictationSupported(isSpeechDictationSupported());
     return () => {
+      stopDictation();
       if (clientRef.current) {
         clientRef.current.stopStreaming();
       }
     };
-  }, []);
+  }, [stopDictation]);
 
   const askThesis = useCallback(
     async (event: FormEvent) => {
@@ -160,6 +245,7 @@ export function ThesisAvatar() {
       const q = question.trim();
       if (!q || isAsking) return;
 
+      stopDictation();
       setIsAsking(true);
       setError(null);
 
@@ -201,7 +287,7 @@ export function ThesisAvatar() {
         setIsAsking(false);
       }
     },
-    [question, isAsking, connectionState],
+    [question, isAsking, connectionState, stopDictation],
   );
 
   return (
@@ -300,14 +386,50 @@ export function ThesisAvatar() {
           <label className="sr-only" htmlFor="thesis-question">
             Ask about the thesis
           </label>
-          <input
-            id="thesis-question"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="What drives international support for Chavismo?"
-            disabled={isAsking}
-            className="w-full border border-[var(--rule)] bg-transparent px-4 py-3 font-[family-name:var(--font-serif)] text-base text-[var(--ink)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--ink)] disabled:opacity-60"
-          />
+          <div className="relative flex w-full min-w-0">
+            <input
+              id="thesis-question"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder={
+                isListening
+                  ? "Listening…"
+                  : "What drives international support for Chavismo?"
+              }
+              disabled={isAsking}
+              className="w-full border border-[var(--rule)] bg-transparent py-3 pl-4 pr-14 font-[family-name:var(--font-serif)] text-base text-[var(--ink)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--ink)] disabled:opacity-60"
+            />
+            {dictationSupported && (
+              <button
+                type="button"
+                onClick={toggleDictation}
+                disabled={isAsking}
+                aria-pressed={isListening}
+                aria-label={isListening ? "Stop dictation" : "Dictate question"}
+                title={isListening ? "Stop dictation" : "Dictate question"}
+                className={`absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isListening
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--ink)] hover:bg-[var(--ink)]/5"
+                }`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className={`h-5 w-5 ${isListening ? "animate-pulse-soft" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                  <path d="M12 18v3" />
+                </svg>
+              </button>
+            )}
+          </div>
           <button
             type="submit"
             disabled={!question.trim() || isAsking}
@@ -321,6 +443,9 @@ export function ThesisAvatar() {
           {process.env.NODE_ENV === "development"
             ? " (needs OPENAI_API_KEY for synthesised answers)"
             : ""}{" "}
+          {dictationSupported
+            ? "Use the mic to dictate, then Ask. "
+            : ""}
           {connectionState === "connected"
             ? "The avatar will speak the answer."
             : "Start the avatar to hear the answer spoken; text Q&A works without it."}
