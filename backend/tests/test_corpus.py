@@ -11,7 +11,7 @@ def test_loads_thesis_markdown():
     docs = load_thesis_documents()
     assert len(docs) >= 7
     titles = " ".join(d.metadata["title"] for d in docs).lower()
-    assert "bolivarian" in titles or "research" in titles
+    assert "positionality" in titles or "research" in titles or "pueblo" in titles
 
 
 def test_documents_include_chapter_and_pages():

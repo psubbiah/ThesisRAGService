@@ -1,0 +1,19 @@
+---
+chapter: 8
+chapter_title: Moral-emotional rationales
+section: A discourse of normalcy
+page_start: 260
+page_end: 312
+work: Between Marxplaining and Solidarity: The Moral Logics of Venezuela's Populist Divide
+---
+
+## A discourse of normalcy
+Venezuelan migrants claim living ‘normally’ has been made impossible in Venezuela—the implied causality is important, as it references the damage Chavismo has enacted on the nation—it’s part of their claim to its illegitimacy. Migrants felt they are either trapped in the normalised ‘abnormal’ or forced to leave. A nostalgia for what seemed ‘normal’ before the crisis, prompted the phrase ‘not normal’ to describe the situation that they left behind, the evidence of their claim to migrate.
+Eva, the thirty-year old brown Venezuelan in Madrid, admits that she was not struggling “too hard” living alone in Maracaibo (Venezuela’s second largest city, famous for its oil fields), before coming to Spain. Eva’s parents were, however, worried that she would get assaulted. It eventually happened one night when she was driving back to her home at 1:30 in the morning: she was stopped at gunpoint by a man who wanted her phone. She explains the garage door took more time than usual to open. She guessed: “that’s ok. It happened to me. I need to be more careful. I shouldn’t come back home so late […] Maybe I didn’t pay enough attention to [the robbery] because I didn’t want to leave,” she tells me. For her, the progressive realisation that none of this was ‘normal’ changed her mind:
+What’s normal, you go to the supermarket, its 7, you get soap and get back home. No. It was going to one, and another, and another, and another, and another until you found it. And it was like, is it worth it? […] Because I might have had the money to live ok, but it was also that my parents were always worried. I wasn’t super badly off. But there were things—it was something more personal. I wanted to be able to have—a tranquil, normal life.
+Most interviewees had in fact been mugged at least once. Francisco, who I mentioned has important Chavista friends, was even kidnapped. In recounting his experience of traveling back to visit Venezuela in mid 2019, he tells me:
+It’s not normal. So if I’ve got the option of being, what I’m going to say sounds harsh, but if I can be away from all this, I choose to be away. Yes, I can be judged. Yes. Sure. But it’s my choice. I want to walk. I want to be peaceful […] ‘Look, go, there’s everything, go to the supermarket and you’ll find everything.’ You’re lying to me. I’m not an idiot. My brother lives there, and he calls me every day, says there’s no toner to send me a letter. No ink. It’s not normal […] And if you lose your card? You’re f****d because there’s no plastic. I went to get mine because it was expired. [imitating a lady] ‘Sorry sir, no! We haven’t had plastic since 2017!’ [laughs] So it’s not normal. Economic war or not, it’s not normal. It’s not normal.
+Francisco repeats the phrase ‘not normal’ thirty-five times throughout the interview. For him leaving Venezuela is not really a choice: if you have an option you take it.
+Cintia, a well-known Venezuelan concert pianist, left Venezuela as a teenager, thirty years ago, to pursue her musical career. She uses ‘normal’ instead to describe what is not ‘normal’ but has become part of Venezuela’s day to day: “I’ve just seen a friend who lost 9 kilos in one year. That’s quite normal. Losing 9 kilos at that time, was normal.” Venezuelans were in fact losing weight considerably in 2017, as described in chapter 2.
+Jeison, a brown Venezuelan in his late thirties, in Mexico, trying to make it as a pop singer, describes it succinctly:
+You can watch them on YouTube, guys that went there, calculated the minimum wage, ate under those circumstances. They were robbed, some got sick, and demonstrated that it is impossible, unless you rummage through like a thousand things, to have a normal life in Venezuela.

@@ -1,0 +1,14 @@
+---
+chapter: 8
+chapter_title: Moral-emotional rationales
+section: Conclusions
+page_start: 313
+page_end: 313
+work: Between Marxplaining and Solidarity: The Moral Logics of Venezuela's Populist Divide
+---
+
+## Conclusions
+Venezuelan migrants feel that the opinions of solidarity activists directly negate their lived experiences of the governments of Hugo Chávez and Nicolás Maduro. They argue non-Venezuelans cannot really ‘know’ what is happening because they have not lived through the crisis. But for Venezuelan migrants it is not simply national or ethnic belonging that grants the ‘right’ to form an opinion on the country: it is being directly affected by the decision-making of the state, and living under its authority. Support for Maduro from non-Venezuelans is, for them, invalid, but what is more, it is ‘wrong’ because it is condescending, an international apologia of sorts, of the government’s crimes against humanity.
+This ‘narrative appropriation’ is seen as immoral, in part, because it is uttered from the privilege of the Global North. However, those from the Global North that share Venezuelan migrants’ opinions (Donald Trump, Marco Rubio, among others), are praised, not questioned. This contradiction suggests that what Venezuelans find egregious is not the fact that solidarity activists hold an opinion without having experienced the crisis, as they want to argue; it is the fact that supporting Maduro’s government challenges and overtly denies their experience and understanding. It is only therefore ‘wrong.’
+Denouncing solidarity activists and saying that they have no claim to an opinion, responds to a moral logic that serves to position their own group above Chavismo. This is parallel to how solidarity activists are not averse to the idea of Cuban, Russian or Chinese intervention, to help protect the government of Maduro, even though they are viscerally against American intervention. Or how they support Chávez’s coup in 1992, even though they vehemently condemn the opposition for being anti-democratic. These are parochial, not true moral claims as discussed in chapter 4.
+The chapter shows, moreover, that both groups display a loss of political voice, or what taking from Self-Determination Theory, psychologists understand as a loss of autonomy (Nietzsche’s ‘powerlessness’). Solidarity activists feel that the media narrative (and the neoliberal order) is completely slighted against them, and that this has consequences for their careers; Venezuelan migrants feel they have been denied participation in their country’s political system, which leads to migration, or self-exile—feelings that again contribute to an understanding of undue power being exerted on them, and harbour Nietzsche’s ressentiment. The conception of ‘the powerful’ remains. For Venezuelan migrants, it is Chavismo as the political elite; for solidarity activists it is the international media, the US and the global neoliberal hegemony.

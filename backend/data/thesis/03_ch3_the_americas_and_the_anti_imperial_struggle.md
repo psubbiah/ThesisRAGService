@@ -1,0 +1,13 @@
+---
+chapter: 3
+chapter_title: Transnational solidarity
+section: The Americas and the anti-imperial struggle
+page_start: 99
+page_end: 125
+work: Between Marxplaining and Solidarity: The Moral Logics of Venezuela's Populist Divide
+---
+
+## The Americas and the anti-imperial struggle
+The idea “that workers on one side of the world could alleviate the struggle of workers living under a dictatorship on the other” (Jones 2014, 1), continued at the core of the international labour movement throughout the 20th century. It fostered the World Congress against Imperialism and Colonial Oppression in Brussels in 1927 which allowed participants from Latin America, Africa and Asia to network, discuss and develop their own ideas of revolutionary socialism—ideas sometimes counter to the ‘orthodox Left’ (Hatzky and Stites Mor 2014). The network would eventually lead to one of the first cases of South-South solidarity movements in Latin America: the “Hands off Nicaragua” committee, founded in Mexico in 1928, that aimed to support the guerrilla war of César Augusto Sandino against US intervention—a movement that would be resurrected in the 1980s against Reagan era foreign policy, as I discuss in the next section.
+Diverse US social movement also played a role in international solidarity. For Striffler (2019) throughout the 1800s, and early 1900s the US public associated empire with Europe. While some felt that US military intervention was a betrayal to US democratic values, others simply did not want to “incorporate ‘tropical peoples’ into the nation-state”; for Striffler (2019, 21) this was simply a racist, paternalistic and “oddly imperial form of anti-imperialism” that is not ‘internationalist’ in the sense I have been describing. It had no qualms about intervention and extended US presence in Latin America— it simply disliked ‘colonies.’
+Striffler (2019) distinguishes two independent streams of US anti-imperialism: black internationalism, that related racial oppression within America’s borders with the US’ push for expansion; and the (whiter) radical-socialist movement that made a similar connection. Black internationalism was particularly active in the Spanish Civil War, as part of what Featherstone (2012, emphasis added) calls “an ongoing engagement with the shifting maps of grievance through which fascism was contested.” The Mexican Revolution and the US military’s occupation of the Caribbean intensified more radical feelings of anti-imperialism in the first two decades of 20th century. However, once the US emerges from the Second World War a superpower, there was little domestic opposition to an empire, and under McCarthyism the labour movement itself purged the Left out of its ranks.

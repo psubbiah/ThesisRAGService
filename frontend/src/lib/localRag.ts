@@ -188,11 +188,7 @@ function scoreChunk(
   const coverage = hitWeight / Math.max(totalWeight, 1e-6);
   const dens = density / (qTokens.length * 4);
 
-  // Prefer topic chapters over the overview when coverage is only partial.
-  const introPenalty =
-    chunk.source.startsWith("01_") && coverage < 0.7 ? 0.22 : 0;
-
-  return coverage * 0.55 + dens * 0.45 - introPenalty;
+  return coverage * 0.55 + dens * 0.45;
 }
 
 function retrieveChunks(question: string, k = 5): { chunk: Chunk; score: number }[] {
@@ -219,13 +215,10 @@ function retrieveChunks(question: string, k = 5): { chunk: Chunk; score: number 
 
   if (picked.length > 0) return picked;
 
-  // Soft fallback: middle chapters rather than always intro.
-  const mid = allChunks.filter((c) => !c.source.startsWith("01_")).slice(0, k);
-  const fallback = (mid.length ? mid : allChunks.slice(0, k)).map((chunk) => ({
+  return allChunks.slice(0, k).map((chunk) => ({
     chunk,
     score: 0.1,
   }));
-  return fallback;
 }
 
 function toSources(
